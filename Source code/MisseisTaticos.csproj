@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Como compilar:
+      1) Defina RimWorldDir com a pasta do jogo (ou edite o valor padrão abaixo).
+      2) dotnet build -c Release
+    A DLL sai direto em ..\Assemblies\MisseisTaticos.dll
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>MisseisTaticos</AssemblyName>
+    <RootNamespace>MisseisTaticos</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Users\Gabriel\Downloads\RimWorld.v1.7.5000\RimWorld</RimWorldDir>
+    <ManagedDir>$(RimWorldDir)\RimWorldWin64_Data\Managed</ManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\..\RimWorld.v1.7.5000\RimWorld\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>..\..\RimWorld.v1.7.5000\RimWorld\UnityStubs.dll</HintPath>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>..\..\RimWorld.v1.7.5000\RimWorld\Waylith.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
